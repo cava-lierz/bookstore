@@ -1,6 +1,8 @@
 package com.reins.bookstore.controller;
 
+import com.reins.bookstore.constants.Messages;
 import com.reins.bookstore.entity.Order;
+import com.reins.bookstore.messaging.producer.OrderProducer;
 import com.reins.bookstore.models.ApiResponseBase;
 import com.reins.bookstore.models.OrderInfo;
 import com.reins.bookstore.service.OrderService;
@@ -20,10 +22,14 @@ public class OrderController {
     @Autowired
     OrderService orderService;
 
+    @Autowired
+    OrderProducer orderProducer;
+
     @PostMapping
     @Operation(summary = "下单")
     ResponseEntity<ApiResponseBase> placeOrder(@RequestBody OrderInfo orderInfo) {
-        return ResponseEntity.ok(orderService.placeOrder(SessionUtils.getUserId(), orderInfo));
+        orderProducer.sendOrder(SessionUtils.getUserId(), orderInfo);
+        return ResponseEntity.ok(ApiResponseBase.succeed(Messages.PLACE_ORDER_RECIEVED));
     }
 
     @GetMapping
