@@ -1,0 +1,39 @@
+# Top-level .gitignore for this frontend/backend workspace
+
+# Node modules (frontend and any node projects)
+**/node_modules/
+
+# Maven/Gradle build outputs (backend Java projects)
+**/target/
+**/build/
+
+# Ignore source static resources (e.g., src/main/resources/static/)
+**/src/**/resources/static/
+
+# Common editor/IDE files
+.vscode/
+.idea/
+*.iml
+*.class
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+tmp/
+*.tmp
+
+# Build artifacts
+dist/
+build/
+
+# Keystore or compiled resources that should not be committed
+*.p12
+
+# If you have any local env files
+.env
+
+# Keep the repository files (source code, frontend folder, etc.) tracked.
+# This .gitignore only excludes build artifacts and dependencies like node_modules/ and target/.
