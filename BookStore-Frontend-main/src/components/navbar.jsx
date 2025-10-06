@@ -1,4 +1,4 @@
-import { Col, Menu, Row, Dropdown, Button } from "antd";
+import { Col, Menu, Row, Dropdown, Button, Badge } from "antd";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
     LogoutOutlined,
@@ -11,12 +11,15 @@ import useMessage from "antd/es/message/useMessage";
 import { handleBaseApiResponse } from "../utils/message";
 import { useState } from "react";
 import ChangePasswordModal from "./change_password_modal";
+import { useOrderNotification } from "./websocket_provider";
 export default function NavBar({ user }) {
     const [showModal, setShowModal] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
     const parts = location.pathname.split('/');
     const selectedKey = '/' + parts[parts.length - 1];
+    const { hasNewOrder, setHasNewOrder } = useOrderNotification();
+
     const navItems = [
         { label: "首页", value: "/" },
         { label: "购物车", value: "/cart" },
@@ -26,7 +29,19 @@ export default function NavBar({ user }) {
     ];
     const navMenuItems = navItems.map(item => ({
         key: item.value,
-        label: <Link to={item.value}>{item.label}</Link>
+        label: item.label === "订单" && user ? 
+            <Link 
+                to={item.value}
+                onClick={() => {
+                    setHasNewOrder(false);
+                }}
+            >
+                <span>
+                    {item.label}
+                    {hasNewOrder && <Badge dot></Badge>}
+                </span>
+            </Link>
+            : <Link to={item.value}>{item.label}</Link>
     }));
     const [messageApi, contextHolder] = useMessage();
 

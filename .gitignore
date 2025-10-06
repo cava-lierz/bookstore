@@ -1,5 +1,7 @@
 # Top-level .gitignore for this frontend/backend workspace
 
+*.zip
+
 # Node modules (frontend and any node projects)
 **/node_modules/
 

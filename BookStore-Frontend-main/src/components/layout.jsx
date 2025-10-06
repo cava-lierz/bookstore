@@ -1,17 +1,18 @@
 import { Layout, Space } from "antd";
 import { Content, Footer, Header } from "antd/es/layout/layout";
 import NavBar from "./navbar";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getMe } from "../service/user";
 import { UserContext } from "../lib/context";
+import WebSocketProvider from "./websocket_provider";
 
-export function BasicLayout({ children }) {
+export function BasicLayout() {
     return (
         <Layout className="basic-layout">
             <Header className="header"><NavBar user={null} /></Header>
             <Content>
-                {children}
+                <Outlet />
             </Content>
             <Footer className="footer">
                 <Space direction="vertical">
@@ -23,7 +24,7 @@ export function BasicLayout({ children }) {
     )
 }
 
-export function PrivateLayout({ children }) {
+export function PrivateLayout() {
     const [user, setUser] = useState(null);
     const navigate = useNavigate();
 
@@ -42,16 +43,20 @@ export function PrivateLayout({ children }) {
 
     return (
         <Layout className="basic-layout">
-            <Header className="header"><NavBar user={user} /></Header>
-            <Content>
-                <UserContext.Provider value={user}>{user && children}</UserContext.Provider>
-            </Content>
-            <Footer className="footer">
-                <Space direction="vertical">
-                    <Link target="_blank" to="https://github.com/Okabe-Rintarou-0">关于作者</Link>
-                    <div>电子书城 REINS 2024</div>
-                </Space>
-            </Footer>
+            <UserContext.Provider value={user}>
+                <WebSocketProvider>
+                    <Header className="header"><NavBar user={user} /></Header>
+                    <Content>
+                        {user && <Outlet />}
+                    </Content>
+                    <Footer className="footer">
+                        <Space direction="vertical">
+                            <Link target="_blank" to="https://github.com/Okabe-Rintarou-0">关于作者</Link>
+                            <div>电子书城 REINS 2024</div>
+                        </Space>
+                    </Footer>
+                </WebSocketProvider>
+            </UserContext.Provider>
         </Layout>
     )
 }

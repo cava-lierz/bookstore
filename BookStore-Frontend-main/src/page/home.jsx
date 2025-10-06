@@ -1,5 +1,4 @@
 import { Card, Space } from "antd";
-import { PrivateLayout } from "../components/layout";
 import BookList from "../components/book_list";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -41,12 +40,11 @@ export default function HomePage() {
         setSearchParams({ ...searchParams, pageIndex: page - 1 });
     }
 
-    return <PrivateLayout> 
-        <Card className="card-container">
+    return <Card className="card-container">
             <Space direction="vertical" size="large" style={{ width: "100%" }}>
                 <Search placeholder="输入关键字" onSearch={handleSearch} enterButton size="large" />
                 <BookList books={books} pageSize={pageSize} total={totalPage * pageSize} current={pageIndex + 1} onPageChange={handlePageChange} />
             </Space>
         </Card>
-    </PrivateLayout>
+
 }

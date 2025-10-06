@@ -2,7 +2,6 @@ import { useParams, useSearchParams } from "react-router-dom";
 import BookInfoCard from "../components/book_info_card";
 import { useEffect, useState } from "react";
 import { getBookById, getBookComments } from "../service/book";
-import { PrivateLayout } from "../components/layout";
 
 export default function BookPage() {
     const [book, setBook] = useState(null);
@@ -53,7 +52,7 @@ export default function BookPage() {
         });
     };
 
-    return <PrivateLayout>
+    return <>
         {book && comments && <BookInfoCard
             pageIndex={pageIndex}
             sort={sort}
@@ -63,5 +62,5 @@ export default function BookPage() {
             onPageChange={handlePageChange}
             onSortChange={handleSortChange}
         />}
-    </PrivateLayout>
+    </>
 }

@@ -7,7 +7,6 @@ import {
 import { LoginFormPage, ProFormText } from '@ant-design/pro-components';
 import useMessage from "antd/es/message/useMessage";
 import { Link, useNavigate } from "react-router-dom";
-import { BasicLayout } from "../components/layout";
 import { login } from "../service/login";
 import { handleBaseApiResponse } from "../utils/message";
 
@@ -24,7 +23,7 @@ const LoginPage = () => {
     };
 
     return (
-        <BasicLayout>
+        <>
             {contextHolder}
             <LoginFormPage
                 backgroundImageUrl={process.env.PUBLIC_URL + 'login.png'}
@@ -78,7 +77,7 @@ const LoginPage = () => {
                     </a>
                 </div>
             </LoginFormPage>
-        </BasicLayout>
+        </>
     );
 };
 export default LoginPage;
