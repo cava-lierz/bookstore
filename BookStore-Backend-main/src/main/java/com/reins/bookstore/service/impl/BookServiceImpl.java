@@ -3,7 +3,7 @@ package com.reins.bookstore.service.impl;
 import com.reins.bookstore.constants.Messages;
 import com.reins.bookstore.dao.BookDAO;
 import com.reins.bookstore.dao.CommentDAO;
-import com.reins.bookstore.entity.Book;
+import com.reins.bookstore.dto.Book;
 import com.reins.bookstore.entity.Comment;
 import com.reins.bookstore.models.ApiResponseBase;
 import com.reins.bookstore.models.CommentDTO;

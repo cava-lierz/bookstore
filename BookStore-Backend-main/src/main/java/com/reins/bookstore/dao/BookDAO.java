@@ -1,6 +1,6 @@
 package com.reins.bookstore.dao;
 
-import com.reins.bookstore.entity.Book;
+import com.reins.bookstore.dto.Book;
 import com.reins.bookstore.entity.CartItem;
 import org.springframework.data.domain.Page;
 

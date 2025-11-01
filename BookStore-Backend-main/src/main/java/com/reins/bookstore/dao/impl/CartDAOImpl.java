@@ -1,7 +1,7 @@
 package com.reins.bookstore.dao.impl;
 
 import com.reins.bookstore.dao.CartDAO;
-import com.reins.bookstore.entity.Book;
+import com.reins.bookstore.entity.BookInfo;
 import com.reins.bookstore.entity.CartItem;
 import com.reins.bookstore.entity.User;
 import com.reins.bookstore.repository.CartRepository;
@@ -32,13 +32,13 @@ public class CartDAOImpl implements CartDAO {
 
     @Override
     public void addOne(Long userId, Long bookId) {
-        CartItem item = new CartItem(null, new User(userId), new Book(bookId), 1);
+        CartItem item = new CartItem(null, new User(userId), new BookInfo(bookId), 1);
         cartRepository.save(item);
     }
 
     @Override
     public boolean exists(Long userId, Long bookId) {
-        return cartRepository.existsByUserAndBook(new User(userId), new Book(bookId));
+        return cartRepository.existsByUserAndBook(new User(userId), new BookInfo(bookId));
     }
 
     @Override

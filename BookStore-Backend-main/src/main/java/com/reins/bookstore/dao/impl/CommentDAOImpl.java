@@ -1,7 +1,7 @@
 package com.reins.bookstore.dao.impl;
 
 import com.reins.bookstore.dao.CommentDAO;
-import com.reins.bookstore.entity.Book;
+import com.reins.bookstore.entity.BookInfo;
 import com.reins.bookstore.entity.Comment;
 import com.reins.bookstore.entity.LikeRecord;
 import com.reins.bookstore.entity.User;
@@ -27,17 +27,17 @@ public class CommentDAOImpl implements CommentDAO {
 
     @Override
     public Page<Comment> getBookCommentsOrderByCreatedTime(Long bookId, Integer pageIndex, Integer pageSize) {
-        return commentRepository.findAllByBookOrderByCreatedAtDesc(new Book(bookId), PageRequest.of(pageIndex, pageSize));
+        return commentRepository.findAllByBookOrderByCreatedAtDesc(new BookInfo(bookId), PageRequest.of(pageIndex, pageSize));
     }
 
     @Override
     public Page<Comment> getBookCommentsOrderByLike(Long bookId, Integer pageIndex, Integer pageSize) {
-        return commentRepository.findAllByBookOrderByLikeDesc(new Book(bookId), PageRequest.of(pageIndex, pageSize));
+        return commentRepository.findAllByBookOrderByLikeDesc(new BookInfo(bookId), PageRequest.of(pageIndex, pageSize));
     }
 
     @Override
     public void addComment(Long bookId, Long userId, String content) {
-        Comment comment = new Comment(null, new Book(bookId), new User(userId), null, content, 0, new Timestamp(System.currentTimeMillis()));
+        Comment comment = new Comment(null, new BookInfo(bookId), new User(userId), null, content, 0, new Timestamp(System.currentTimeMillis()));
         commentRepository.save(comment);
     }
 

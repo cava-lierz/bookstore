@@ -23,7 +23,7 @@ public class CartItem {
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "bookId", referencedColumnName = "id")
-    Book book;
+    BookInfo book;
 
     Integer number;
 }

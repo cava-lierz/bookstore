@@ -5,7 +5,7 @@ import com.reins.bookstore.dao.BookDAO;
 import com.reins.bookstore.dao.CartDAO;
 import com.reins.bookstore.dao.OrderDAO;
 import com.reins.bookstore.dao.UserDAO;
-import com.reins.bookstore.entity.Book;
+import com.reins.bookstore.entity.BookInfo;
 import com.reins.bookstore.entity.CartItem;
 import com.reins.bookstore.entity.Order;
 import com.reins.bookstore.models.ApiResponseBase;
@@ -49,7 +49,7 @@ public class OrderServiceImpl implements OrderService {
     private Long computeTotalPrice(List<CartItem> cartItems) {
         long totalPrice = 0L;
         for (CartItem cartItem : cartItems) {
-            Book book = cartItem.getBook();
+            BookInfo book = cartItem.getBook();
             if (book == null) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
             }

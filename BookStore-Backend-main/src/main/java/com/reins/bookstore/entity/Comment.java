@@ -20,7 +20,7 @@ public class Comment {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "bookId", referencedColumnName = "id")
     @JsonIgnore
-    Book book;
+    BookInfo book;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "userId", referencedColumnName = "id")

@@ -1,6 +1,6 @@
 package com.reins.bookstore.service;
 
-import com.reins.bookstore.entity.Book;
+import com.reins.bookstore.dto.Book;
 import com.reins.bookstore.models.ApiResponseBase;
 import com.reins.bookstore.models.CommentDTO;
 import com.reins.bookstore.models.PagedItems;

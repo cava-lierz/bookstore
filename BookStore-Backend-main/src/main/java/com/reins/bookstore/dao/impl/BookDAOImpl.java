@@ -1,11 +1,17 @@
 package com.reins.bookstore.dao.impl;
 
 import com.reins.bookstore.dao.BookDAO;
-import com.reins.bookstore.entity.Book;
+import com.reins.bookstore.dto.Book;
+import com.reins.bookstore.entity.BookInfo;
+import com.reins.bookstore.entity.BookSales;
 import com.reins.bookstore.entity.CartItem;
-import com.reins.bookstore.repository.BookRepository;
+import com.reins.bookstore.repository.BookInfoRepository;
+import com.reins.bookstore.repository.BookSalesRepository;
+import com.reins.bookstore.service.BookInfoService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -14,39 +20,95 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.Map;
+
 
 @Component
 public class BookDAOImpl implements BookDAO {
+    
     @Autowired
-    BookRepository bookRepository;
+    BookInfoRepository bookInfoRepository;
+
+    @Autowired
+    BookSalesRepository bookSalesRepository;
+
+    @Autowired
+    BookInfoService bookInfoService;
+
 
     @Override
     public Page<Book> searchBooksByKeyword(String keyword, Integer pageIndex, Integer pageSize) {
         Pageable pageable = PageRequest.of(pageIndex, pageSize);
         String wrapped = "%" + keyword + "%";
-        return bookRepository.findAllByAuthorLikeOrTitleLike(wrapped, wrapped, pageable);
+        Page<BookInfo> bookInfosPage = bookInfoRepository.findAllByAuthorLikeOrTitleLike(wrapped, wrapped, pageable);
+        List<Long> bookIds = bookInfosPage.getContent().stream()
+                                     .map(BookInfo::getId)
+                                     .collect(Collectors.toList());
+        List<BookSales> salesList = bookSalesRepository.findAllByIdIn(bookIds);
+        return assemblePageBooks(bookInfosPage, salesList, pageable);
+    }
+
+    private Page<Book> assemblePageBooks(
+        Page<BookInfo> bookInfosPage, 
+        List<BookSales> salesList, 
+        Pageable pageable) 
+    {
+        Map<Long, BookSales> salesMap = salesList.stream()
+            .collect(Collectors.toMap(BookSales::getId, sales -> sales));
+
+        List<Book> detailsList = bookInfosPage.getContent().stream()
+            .map(info -> {
+                BookSales sales = salesMap.get(info.getId());
+                return new Book(info, sales);
+            })
+            .collect(Collectors.toList());
+
+        return new PageImpl<>(detailsList, pageable, bookInfosPage.getTotalElements());
     }
 
     @Override
     public Book getById(Long id) {
-        return bookRepository.findById(id).orElse(null);
+        BookInfo bookInfo = bookInfoService.getBookInfoById(id);
+        if (bookInfo == null) {
+            return null;
+        }
+        BookSales bookSales = bookSalesRepository.findById(id).orElse(null);
+        return new Book(bookInfo, bookSales);
     }
 
     @Override
     @Transactional
     public void updateSales(List<CartItem> cartItems) {
         for (CartItem cartItem : cartItems) {
-            Book book = cartItem.getBook();
-            if (book == null) {
+            Long bookId = cartItem.getBook().getId(); // 假设 BookInfo 已经设置了 ID
+            Integer number = cartItem.getNumber();
+            if (bookId == null || number == null) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
             }
-            book.setSales(book.getSales() + cartItem.getNumber());
-            bookRepository.save(book);
+            bookSalesRepository.incrementSalesByBookId(bookId, number);
         }
+        bookSalesRepository.flush();
     }
+
+
 
     @Override
     public List<Book> getTop10BestsellingBooks() {
-        return bookRepository.findTop10ByOrderBySalesDesc();
+        List<BookSales> salesList = bookSalesRepository.findTop10ByOrderBySalesDesc();
+        
+        List<Long> bookIds = salesList.stream()
+            .map(BookSales::getId)
+            .collect(Collectors.toList());
+
+        List<BookInfo> infoList = bookInfoRepository.findAllByIdIn(bookIds); 
+        
+        Map<Long, BookInfo> infoMap = infoList.stream()
+            .collect(Collectors.toMap(BookInfo::getId, bookInfo -> bookInfo));
+
+        return salesList.stream().map(bookSales -> {
+            BookInfo bookInfo = infoMap.get(bookSales.getId());
+            return new Book(bookInfo, bookSales);
+        }).collect(Collectors.toList());
     }
 }
