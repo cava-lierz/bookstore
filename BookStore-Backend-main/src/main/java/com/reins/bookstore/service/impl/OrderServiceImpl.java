@@ -5,16 +5,19 @@ import com.reins.bookstore.dao.BookDAO;
 import com.reins.bookstore.dao.CartDAO;
 import com.reins.bookstore.dao.OrderDAO;
 import com.reins.bookstore.dao.UserDAO;
+import com.reins.bookstore.dto.OrderDTO;
 import com.reins.bookstore.entity.BookInfo;
 import com.reins.bookstore.entity.CartItem;
 import com.reins.bookstore.entity.Order;
 import com.reins.bookstore.models.ApiResponseBase;
 import com.reins.bookstore.models.OrderInfo;
+import com.reins.bookstore.models.OrderItemForCalc;
 import com.reins.bookstore.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
@@ -33,6 +36,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Autowired
     CartDAO cartDAO;
+
+    @Autowired
+    RestTemplate restTemplate;
 
     private List<CartItem> getCartItems(List<Long> ids) {
         List<CartItem> cartItems = new ArrayList<>();
@@ -82,8 +88,27 @@ public class OrderServiceImpl implements OrderService {
         return ApiResponseBase.succeed(Messages.PLACE_ORDER_SUCCEED);
     }
 
+    private Integer calcPriceForOrder(Order order) {
+        List<OrderItemForCalc> items = order.getItems()
+                                        .stream()
+                                        .map(orderItem ->
+                                            new OrderItemForCalc(
+                                                orderItem.getBook().getPrice(), 
+                                                orderItem.getNumber())
+                                        )
+                                        .toList();
+        String url = "http://localhost:11200/order-price/calculate";
+        return restTemplate.postForObject(url, items, Integer.class);
+    }
+
     @Override
-    public List<Order> getOrders(Long userId) {
-        return orderDAO.getByUserId(userId);
+    public List<OrderDTO> getOrders(Long userId) {
+        return orderDAO.getByUserId(userId)
+                        .stream()
+                        .map(order -> {
+                            Integer totalPrice = calcPriceForOrder(order);
+                            return new OrderDTO(order, totalPrice);
+                        })
+                        .toList();
     }
 }

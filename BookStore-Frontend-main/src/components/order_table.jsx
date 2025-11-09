@@ -11,6 +11,9 @@ export default function OrderTable({ orders }) {
             title: '下单时间', dataIndex: 'createdAt', key: 'createdAt',
             render: (time) => formatTime(time)
         },
+        { title: '总价', dataIndex: 'totalPrice', key: 'totalPrice',
+            render: (price) => `${price / 100} 元` 
+        }
     ];
 
     return <Table

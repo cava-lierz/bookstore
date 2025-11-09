@@ -1,0 +1,13 @@
+package com.reins.bookstore.models;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class OrderItemForCalc {
+    private Integer price;
+    private Integer quantity;
+}

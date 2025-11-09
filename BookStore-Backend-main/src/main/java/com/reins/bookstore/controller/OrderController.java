@@ -1,6 +1,7 @@
 package com.reins.bookstore.controller;
 
 import com.reins.bookstore.constants.Messages;
+import com.reins.bookstore.dto.OrderDTO;
 import com.reins.bookstore.entity.Order;
 import com.reins.bookstore.messaging.producer.OrderProducer;
 import com.reins.bookstore.models.ApiResponseBase;
@@ -34,7 +35,7 @@ public class OrderController {
 
     @GetMapping
     @Operation(summary = "获取用户订单")
-    ResponseEntity<List<Order>> getOrders() {
+    ResponseEntity<List<OrderDTO>> getOrders() {
         return ResponseEntity.ok(orderService.getOrders(SessionUtils.getUserId()));
     }
 }
