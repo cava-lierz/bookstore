@@ -1,0 +1,13 @@
+server:
+  port: 8761 
+  
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  client:
+    register-with-eureka: false   # 自己是服务端，不注册自己
+    fetch-registry: false         # 不从其他注册中心拉取信息
+  server:
+    enable-self-preservation: false  # （开发环境可关闭自我保护）

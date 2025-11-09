@@ -5,7 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import { searchBooks } from "../service/book";
 
 import { Input } from 'antd';
-const { Search } = Input;
+import SearchWithAuthorHint from "../components/serach_author_hint";
 
 export default function HomePage() {
     const [books, setBooks] = useState([]);
@@ -42,7 +42,7 @@ export default function HomePage() {
 
     return <Card className="card-container">
             <Space direction="vertical" size="large" style={{ width: "100%" }}>
-                <Search placeholder="输入关键字" onSearch={handleSearch} enterButton size="large" />
+                <SearchWithAuthorHint onSearch={handleSearch} />
                 <BookList books={books} pageSize={pageSize} total={totalPage * pageSize} current={pageIndex + 1} onPageChange={handlePageChange} />
             </Space>
         </Card>

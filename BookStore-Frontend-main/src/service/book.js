@@ -1,4 +1,4 @@
-import { DUMMY_RESPONSE, PREFIX, getJson, post } from "./common";
+import { DUMMY_RESPONSE, PREFIX, getJson, get, post } from "./common";
 
 export async function searchBooks(keyword, pageIndex, pageSize) {
     const url = `${PREFIX}/books?keyword=${keyword}&pageIndex=${pageIndex}&pageSize=${pageSize}`;
@@ -25,6 +25,20 @@ export async function getBookById(id) {
         book = null;
     }
     return book;
+}
+
+export async function getBookAuthorByTitle(title) {
+    const url = `${PREFIX}/book/author?title=${title}`;
+    let author;
+    try {
+        let response = await get(url);
+        author = await response.text();
+
+    } catch (e) {
+        console.log(e);
+        author = "搜索失败";
+    }
+    return author;
 }
 
 export async function getTop10BestSellingBooks() {

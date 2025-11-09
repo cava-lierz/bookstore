@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 
@@ -20,6 +21,9 @@ import java.util.List;
 public class BookController {
     @Autowired
     BookService bookService;
+
+    @Autowired
+    RestTemplate restTemplate;
 
     @GetMapping("/api/books")
     @Operation(summary = "搜索书籍")
@@ -64,5 +68,11 @@ public class BookController {
     @Operation(summary = "发布书籍评论")
     ResponseEntity<ApiResponseBase> addComment(@PathVariable Long id, @RequestBody CommentRequest commentRequest) {
         return ResponseEntity.ok(bookService.addBookComment(id, SessionUtils.getUserId(), commentRequest.getContent()));
+    }
+
+    @GetMapping("/api/book/author")
+    public String getAuthor(@RequestParam String title) {
+        String url = "http://localhost:11200/authors?title=" + title;
+        return restTemplate.getForObject(url, String.class);
     }
 }
