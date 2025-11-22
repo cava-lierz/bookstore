@@ -37,5 +37,9 @@ build/
 # If you have any local env files
 .env
 
+#mcp
+__pycache__
+.venv
+
 # Keep the repository files (source code, frontend folder, etc.) tracked.
 # This .gitignore only excludes build artifacts and dependencies like node_modules/ and target/.
