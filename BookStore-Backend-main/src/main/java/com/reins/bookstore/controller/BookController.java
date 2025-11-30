@@ -28,12 +28,13 @@ public class BookController {
     @GetMapping("/api/books")
     @Operation(summary = "搜索书籍")
     ResponseEntity<PagedItems<Book>> searchBooks(@RequestParam String keyword,
+                                                 @RequestParam String tag,
                                                  @RequestParam Integer pageIndex,
                                                  @RequestParam Integer pageSize) {
         if (pageIndex == null || pageIndex < 0 || pageSize == null || pageSize < 0) {
             return ResponseEntity.badRequest().build();
         }
-        return ResponseEntity.ok(bookService.searchBooks(keyword, pageIndex, pageSize));
+        return ResponseEntity.ok(bookService.searchBooks(keyword, tag, pageIndex, pageSize));
     }
 
     @GetMapping("/api/book/{id}")

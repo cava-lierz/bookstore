@@ -1,5 +1,7 @@
 package com.reins.bookstore.entity;
 
+import java.util.Set;
+
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,6 +24,9 @@ public class BookInfo {
     Integer price;
 
     String cover;
+
+    @ElementCollection(fetch = FetchType.LAZY)
+    private Set<String> tags;
 
     public BookInfo(Long id) {
         this.id = id;

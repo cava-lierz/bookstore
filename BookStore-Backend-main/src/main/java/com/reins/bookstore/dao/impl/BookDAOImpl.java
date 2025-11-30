@@ -5,9 +5,11 @@ import com.reins.bookstore.dto.Book;
 import com.reins.bookstore.entity.BookInfo;
 import com.reins.bookstore.entity.BookSales;
 import com.reins.bookstore.entity.CartItem;
+import com.reins.bookstore.entity.Tag;
 import com.reins.bookstore.repository.BookDescriptionRepository;
 import com.reins.bookstore.repository.BookInfoRepository;
 import com.reins.bookstore.repository.BookSalesRepository;
+import com.reins.bookstore.repository.TagRepository;
 import com.reins.bookstore.service.BookInfoService;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +22,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Set;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.Map;
@@ -40,12 +43,22 @@ public class BookDAOImpl implements BookDAO {
     @Autowired
     BookInfoService bookInfoService;
 
+    @Autowired
+    TagRepository tagRepository;
+
 
     @Override
-    public Page<Book> searchBooksByKeyword(String keyword, Integer pageIndex, Integer pageSize) {
+    public Page<Book> searchBooksByKeywordAndTag(String keyword, String tag, Integer pageIndex, Integer pageSize) {
         Pageable pageable = PageRequest.of(pageIndex, pageSize);
         String wrapped = "%" + keyword + "%";
-        Page<BookInfo> bookInfosPage = bookInfoRepository.findAllByAuthorLikeOrTitleLike(wrapped, wrapped, pageable);
+
+        Page<BookInfo> bookInfosPage;
+        if (tag == null || tag.isEmpty()) {
+            bookInfosPage = bookInfoRepository.findAllByAuthorLikeOrTitleLike(wrapped, wrapped, pageable);
+        } else {
+            Set<String> tags = tagRepository.findRelatedTagsInOneHops(tag);
+            bookInfosPage = bookInfoRepository.findByKeywordAndTags(wrapped, tags, pageable);
+        }
         List<Long> bookIds = bookInfosPage.getContent().stream()
                                      .map(BookInfo::getId)
                                      .collect(Collectors.toList());

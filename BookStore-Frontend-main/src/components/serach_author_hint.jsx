@@ -16,7 +16,7 @@ const debounce = (func, delay) => {
 };
 
 
-export default function SearchWithAuthorHint({ handleSearch }) {
+export default function SearchWithAuthorHint({ onSearch }) {
     const [inputValue, setInputValue] = useState('');
     const [authorHint, setAuthorHint] = useState('');
     const [loading, setLoading] = useState(false);
@@ -72,7 +72,7 @@ export default function SearchWithAuthorHint({ handleSearch }) {
         <Input.Search 
             placeholder="输入关键字" 
             onChange={handleChange} 
-            onSearch={handleSearch} 
+            onSearch={onSearch} 
             enterButton 
             size="large" 
             value={inputValue}

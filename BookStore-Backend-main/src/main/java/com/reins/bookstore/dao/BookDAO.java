@@ -7,7 +7,7 @@ import org.springframework.data.domain.Page;
 import java.util.List;
 
 public interface BookDAO {
-    Page<Book> searchBooksByKeyword(String keyword, Integer pageIndex, Integer pageSize);
+    Page<Book> searchBooksByKeywordAndTag(String keyword, String tag, Integer pageIndex, Integer pageSize);
 
     Book getById(Long id);
 

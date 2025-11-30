@@ -9,7 +9,7 @@ import java.util.List;
 
 
 public interface BookService {
-    PagedItems<Book> searchBooks(String keyword, Integer pageIndex, Integer pageSize);
+    PagedItems<Book> searchBooks(String keyword, String tag, Integer pageIndex, Integer pageSize);
 
     Book getBookById(Long id);
 

@@ -39,6 +39,13 @@ spring:
       password: cava_lierz&2001
       authentication-database: admin
 
+
+  neo4j:
+      uri: bolt://localhost:7687
+      authentication:
+        username: neo4j
+        password: cava_lierz&2001
+
   cache:
     type: redis
     

@@ -25,8 +25,8 @@ public class BookServiceImpl implements BookService {
     CommentDAO commentDAO;
 
     @Override
-    public PagedItems<Book> searchBooks(String keyword, Integer pageIndex, Integer pageSize) {
-        Page<Book> pagedBooks = bookDAO.searchBooksByKeyword(keyword, pageIndex, pageSize);
+    public PagedItems<Book> searchBooks(String keyword, String tag, Integer pageIndex, Integer pageSize) {
+        Page<Book> pagedBooks = bookDAO.searchBooksByKeywordAndTag(keyword, tag, pageIndex, pageSize);
         return new PagedItems<>(pagedBooks.getTotalPages(), pagedBooks.getContent());
     }
 

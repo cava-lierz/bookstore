@@ -1,7 +1,7 @@
 import { DUMMY_RESPONSE, PREFIX, getJson, get, post } from "./common";
 
-export async function searchBooks(keyword, pageIndex, pageSize) {
-    const url = `${PREFIX}/books?keyword=${keyword}&pageIndex=${pageIndex}&pageSize=${pageSize}`;
+export async function searchBooks(keyword, tag, pageIndex, pageSize) {
+    const url = `${PREFIX}/books?keyword=${keyword}&tag=${tag}&pageIndex=${pageIndex}&pageSize=${pageSize}`;
     let books;
     try {
         books = await getJson(url);
