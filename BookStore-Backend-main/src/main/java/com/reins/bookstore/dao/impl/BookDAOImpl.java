@@ -5,6 +5,7 @@ import com.reins.bookstore.dto.Book;
 import com.reins.bookstore.entity.BookInfo;
 import com.reins.bookstore.entity.BookSales;
 import com.reins.bookstore.entity.CartItem;
+import com.reins.bookstore.repository.BookDescriptionRepository;
 import com.reins.bookstore.repository.BookInfoRepository;
 import com.reins.bookstore.repository.BookSalesRepository;
 import com.reins.bookstore.service.BookInfoService;
@@ -29,6 +30,9 @@ public class BookDAOImpl implements BookDAO {
     
     @Autowired
     BookInfoRepository bookInfoRepository;
+
+    @Autowired
+    BookDescriptionRepository bookDescriptionRepository;
 
     @Autowired
     BookSalesRepository bookSalesRepository;
@@ -73,6 +77,9 @@ public class BookDAOImpl implements BookDAO {
         if (bookInfo == null) {
             return null;
         }
+        bookDescriptionRepository.findByBookId(id)
+                .ifPresentOrElse(desc -> bookInfo.setDescription(desc.getDescription()),
+                                () -> {System.out.println("简介未查询到");});
         BookSales bookSales = bookSalesRepository.findById(id).orElse(null);
         return new Book(bookInfo, bookSales);
     }

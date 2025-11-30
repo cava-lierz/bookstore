@@ -27,6 +27,21 @@ spring:
     hibernate:
       ddl-auto: update
 
+  data:
+    redis:
+      host: localhost
+      port: 6379
+    mongodb:
+      host: localhost
+      port: 27017
+      database: book_store
+      username: root
+      password: cava_lierz&2001
+      authentication-database: admin
+
+  cache:
+    type: redis
+    
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -38,12 +53,8 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 
-  cache:
-    type: redis
-  data:
-    redis:
-      host: localhost
-      port: 6379
+
+
 
 springdoc:
   api-docs:

@@ -16,7 +16,7 @@ public class BookInfo {
 
     String author;
 
-    @Column(columnDefinition = "TEXT")
+    @Transient
     String description;
 
     Integer price;
