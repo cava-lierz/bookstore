@@ -3,7 +3,7 @@ import BookList from "../components/book_list";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { searchBooks } from "../service/book";
-
+import ActiveTag from "../components/active_tag";
 import { Input } from 'antd';
 import SearchWithAuthorHint from "../components/serach_author_hint";
 
@@ -27,23 +27,38 @@ export default function HomePage() {
 
     useEffect(() => {
         getBooks();
-    }, [keyword, pageIndex, pageSize])
+    }, [keyword, tag, pageIndex, pageSize])
 
     const handleSearch = (keyword) => {
         setSearchParams({
             "keyword": keyword,
+            "tag": tag,
+            "pageIndex": 0,
+            "pageSize": 10
+        });
+    };
+
+    const handleClearTag = () => {
+        setSearchParams({
+            "keyword": keyword,
+            "tag": "",
             "pageIndex": 0,
             "pageSize": 10
         });
     };
 
     const handlePageChange = (page) => {
-        setSearchParams({ ...searchParams, pageIndex: page - 1 });
+        const currentParams = Object.fromEntries(searchParams.entries()); 
+        setSearchParams({ 
+            ...currentParams, 
+            pageIndex: page - 1
+        });
     }
 
     return <Card className="card-container">
             <Space direction="vertical" size="large" style={{ width: "100%" }}>
                 <SearchWithAuthorHint onSearch={handleSearch} />
+                <ActiveTag tag={tag} onClear={handleClearTag} />
                 <BookList books={books} pageSize={pageSize} total={totalPage * pageSize} current={pageIndex + 1} onPageChange={handlePageChange} />
             </Space>
         </Card>

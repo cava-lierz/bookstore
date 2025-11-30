@@ -2,6 +2,8 @@ package com.reins.bookstore.entity;
 
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -25,6 +27,7 @@ public class BookInfo {
 
     String cover;
 
+    @JsonIgnore
     @ElementCollection(fetch = FetchType.LAZY)
     private Set<String> tags;
 

@@ -14,7 +14,7 @@ public class BookInfoServiceImpl implements BookInfoService {
     @Autowired
     private BookInfoRepository bookInfoRepository;
 
-    @Cacheable(value = "bookInfo", key = "#id")
+    //@Cacheable(value = "bookInfo", key = "#id")
     public BookInfo getBookInfoById(Long id) {
         return bookInfoRepository.findById(id).orElse(null);
     }

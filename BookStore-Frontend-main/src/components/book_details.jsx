@@ -1,10 +1,18 @@
 import { Button, Col, Image, Row, Space } from "antd";
 import { Divider, Typography } from 'antd';
 import { ExclamationCircleOutlined } from '@ant-design/icons'
+import { useNavigate } from "react-router-dom";
 
 const { Title, Paragraph } = Typography;
 
 export default function BookDetails({ book, onAddCartItem }) {
+    const navigate = useNavigate();
+
+    const handleTagClick = (tag) => {
+        const queryString = `/book/?keyword=&tag=${tag}&pageIndex=0&pageSize=10`;
+        navigate(queryString);
+    };
+    
     return <Row>
         <Col span={9}>
             <Image src={`${process.env.REACT_APP_BASE_URL}${book.cover}`} height={500} />
@@ -12,6 +20,19 @@ export default function BookDetails({ book, onAddCartItem }) {
         <Col span={15}>
             <Typography>
                 <Title>{book.title}</Title>
+                <Divider orientation="left">图书标签</Divider>
+                <Space size={[8, 8]} wrap>
+                    {book.tags && book.tags.map((tag) => (
+                        <Button 
+                            key={tag} 
+                            size="small"
+                            type="dashed"
+                            onClick={() => handleTagClick(tag)}
+                        >
+                            {tag}
+                        </Button>
+                    ))}
+                </Space>
                 <Divider orientation="left">基本信息</Divider>
                 <Space>
                     <Paragraph>
