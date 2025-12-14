@@ -12,8 +12,7 @@ def get_connection():
         database="bookstore_new"
     )
 
-@mcp.tool()
-def search_books(keyword: str):
+def _search_books(keyword: str):
     """
     根据标题搜索书籍。
     """
@@ -35,6 +34,11 @@ def search_books(keyword: str):
     conn.close()
 
     return rows
+
+
+@mcp.tool()
+def search_books(keyword: str):
+    return _search_books(keyword)
 
 if __name__ == "__main__":
     mcp.run()

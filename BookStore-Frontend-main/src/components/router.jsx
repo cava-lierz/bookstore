@@ -6,6 +6,7 @@ import CartPage from "../page/cart";
 import OrderPage from "../page/order";
 import RankPage from "../page/rank";
 import ApiPage from "../page/api";
+import AIChatPage from "../page/ai_chat";
 import { PrivateLayout, BasicLayout } from "./layout";
 
 export default function AppRouter() {
@@ -24,6 +25,7 @@ export default function AppRouter() {
                 <Route path="/cart" element={<CartPage />} />
                 <Route path="/order" element={<OrderPage />} />
                 <Route path="/rank" element={<RankPage />} />
+                <Route path="/ai-chat" element={<AIChatPage />} />
                 <Route path="/*" element={<HomePage />} />
             </Route>
         </Routes>
