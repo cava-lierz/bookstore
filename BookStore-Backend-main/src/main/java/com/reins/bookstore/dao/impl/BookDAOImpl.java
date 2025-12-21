@@ -6,6 +6,7 @@ import com.reins.bookstore.entity.BookInfo;
 import com.reins.bookstore.entity.BookSales;
 import com.reins.bookstore.entity.CartItem;
 import com.reins.bookstore.entity.Tag;
+import com.reins.bookstore.models.BookInfoDTO;
 import com.reins.bookstore.repository.BookDescriptionRepository;
 import com.reins.bookstore.repository.BookInfoRepository;
 import com.reins.bookstore.repository.BookSalesRepository;
@@ -86,7 +87,7 @@ public class BookDAOImpl implements BookDAO {
 
     @Override
     public Book getById(Long id) {
-        BookInfo bookInfo = bookInfoService.getBookInfoById(id);
+        BookInfoDTO bookInfo = bookInfoService.getBookInfoById(id);
         if (bookInfo == null) {
             return null;
         }

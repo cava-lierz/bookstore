@@ -1,8 +1,8 @@
 package com.reins.bookstore.service;
 
-import com.reins.bookstore.entity.BookInfo;
+import com.reins.bookstore.models.BookInfoDTO;
 
 
 public interface BookInfoService {
-    public BookInfo getBookInfoById(Long id);
+    public BookInfoDTO getBookInfoById(Long id);
 }
