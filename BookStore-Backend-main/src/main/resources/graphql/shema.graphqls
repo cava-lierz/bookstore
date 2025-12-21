@@ -1,0 +1,20 @@
+type Book {
+    id: ID
+    title: String
+    cover: String
+    price: Int
+}
+
+type BookPage {
+    items: [Book]
+    total: Int
+}
+
+type Query {
+  searchBooksByGraphQL(
+    keyword: String
+    tag: String
+    pageIndex: Int!
+    pageSize: Int!
+  ): BookPage
+}

@@ -20,13 +20,15 @@ public class BookInfoDTO {
     String cover;
     Set<String> tags;
 
-    public BookInfoDTO(BookInfo bookInfo) {
-        this.id = bookInfo.getId();
-        this.title = bookInfo.getTitle();
-        this.author = bookInfo.getAuthor();
-        this.description = bookInfo.getDescription();
-        this.price = bookInfo.getPrice();
-        this.cover = bookInfo.getCover();
-        this.tags = new HashSet<>(bookInfo.getTags());
+    public static BookInfoDTO from(BookInfo bookInfo) {
+        BookInfoDTO bi = new BookInfoDTO();
+        bi.id = bookInfo.getId();
+        bi.title = bookInfo.getTitle();
+        bi.author = bookInfo.getAuthor();
+        bi.description = bookInfo.getDescription();
+        bi.price = bookInfo.getPrice();
+        bi.cover = bookInfo.getCover();
+        bi.tags = new HashSet<>(bookInfo.getTags());
+        return bi;
     }
 }

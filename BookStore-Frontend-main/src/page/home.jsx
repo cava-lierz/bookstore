@@ -2,7 +2,7 @@ import { Card, Space } from "antd";
 import BookList from "../components/book_list";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { searchBooks } from "../service/book";
+import { searchBooks, searchBooksByGraphQL } from "../service/book";
 import ActiveTag from "../components/active_tag";
 import { Input } from 'antd';
 import SearchWithAuthorHint from "../components/serach_author_hint";
@@ -18,7 +18,7 @@ export default function HomePage() {
     const pageSize = searchParams.get("pageSize") != null ? Number.parseInt(searchParams.get("pageSize")) : 10;
 
     const getBooks = async () => {
-        let pagedBooks = await searchBooks(keyword, tag, pageIndex, pageSize);
+        let pagedBooks = await searchBooksByGraphQL(keyword, tag, pageIndex, pageSize);
         let books = pagedBooks.items;
         let totalPage = pagedBooks.total;
         setBooks(books);

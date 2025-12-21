@@ -16,6 +16,6 @@ public class BookInfoServiceImpl implements BookInfoService {
 
     @Cacheable(value = "bookInfo", key = "#id")
     public BookInfoDTO getBookInfoById(Long id) {
-        return new BookInfoDTO(bookInfoRepository.findById(id).orElse(null));
+        return BookInfoDTO.from(bookInfoRepository.findById(id).orElse(null));
     }
 }

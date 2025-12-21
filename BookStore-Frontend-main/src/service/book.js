@@ -1,4 +1,4 @@
-import { DUMMY_RESPONSE, PREFIX, getJson, get, post } from "./common";
+import { DUMMY_RESPONSE, PREFIX, getJson, get, post, BASEURL } from "./common";
 
 export async function searchBooks(keyword, tag, pageIndex, pageSize) {
     const url = `${PREFIX}/books?keyword=${keyword}&tag=${tag}&pageIndex=${pageIndex}&pageSize=${pageSize}`;
@@ -13,6 +13,47 @@ export async function searchBooks(keyword, tag, pageIndex, pageSize) {
         };
     }
     return books;
+}
+
+export async function searchBooksByGraphQL(keyword, tag, pageIndex, pageSize) {
+    const url = `${BASEURL}/graphql`;
+    const data = {
+      query: `
+        query searchBooksByGraphQL($keyword: String, $tag: String, $pageIndex: Int!, $pageSize: Int!) {
+          searchBooksByGraphQL(
+            keyword: $keyword,
+            tag: $tag,
+            pageIndex: $pageIndex,
+            pageSize: $pageSize
+          ) {
+            total
+            items {
+              id
+              title
+              cover
+              price
+            }
+          }
+        }
+      `,
+      variables: {
+        keyword: keyword,
+        tag: tag,
+        pageIndex: pageIndex,
+        pageSize: pageSize
+      }
+    }
+    let books;
+    try {
+        books = await post(url, data);
+    } catch (e) {
+        console.log(e);
+        books = {
+            total: 0,
+            items: []
+        };
+    }
+    return books.data.searchBooksByGraphQL;
 }
 
 export async function getBookById(id) {
