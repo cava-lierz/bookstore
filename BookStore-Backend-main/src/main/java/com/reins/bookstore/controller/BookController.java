@@ -10,6 +10,7 @@ import com.reins.bookstore.utils.SessionUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
@@ -24,6 +25,9 @@ public class BookController {
 
     @Autowired
     RestTemplate restTemplate;
+
+    @Value("${app.gateway.address}")
+    private String gateway;
 
     @GetMapping("/api/books")
     @Operation(summary = "搜索书籍")
@@ -73,7 +77,7 @@ public class BookController {
 
     @GetMapping("/api/book/author")
     public String getAuthor(@RequestParam String title) {
-        String url = "http://localhost:11200/authors?title=" + title;
+        String url = gateway + "/authors?title=" + title;
         return restTemplate.getForObject(url, String.class);
     }
 }

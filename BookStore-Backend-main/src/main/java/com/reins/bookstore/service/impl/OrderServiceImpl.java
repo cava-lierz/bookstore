@@ -14,6 +14,7 @@ import com.reins.bookstore.models.OrderInfo;
 import com.reins.bookstore.models.OrderItemForCalc;
 import com.reins.bookstore.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,6 +40,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Autowired
     RestTemplate restTemplate;
+
+    @Value("${app.gateway.address}")
+    private String gateway;
 
     private List<CartItem> getCartItems(List<Long> ids) {
         List<CartItem> cartItems = new ArrayList<>();
@@ -97,7 +101,7 @@ public class OrderServiceImpl implements OrderService {
                                                 orderItem.getNumber())
                                         )
                                         .toList();
-        String url = "http://localhost:11200/order-price/calculate";
+        String url = gateway + "/order-price/calculate";
         return restTemplate.postForObject(url, items, Integer.class);
     }
 

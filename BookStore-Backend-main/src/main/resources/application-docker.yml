@@ -1,0 +1,21 @@
+spring:
+  data:
+    redis:
+      host: redis
+    mongodb:
+      host: mongo
+  
+  datasource:
+    url: jdbc:mysql://mysql:3306/bookstore
+    username: app
+    password: app123
+
+  neo4j:
+      uri: bolt://neo4j:7687
+  
+  kafka:
+    bootstrap-servers: kafka:9092
+
+app:
+  gateway:
+    address: http://gateway:11200

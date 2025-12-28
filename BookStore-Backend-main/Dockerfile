@@ -1,18 +1,12 @@
-FROM maven:3.8.4-openjdk-17 AS build
-
+FROM eclipse-temurin:17-jre-alpine AS builder
 WORKDIR /app
+COPY target/*.jar app.jar
+RUN java -Djarmode=layertools -jar app.jar extract
 
-COPY pom.xml .
-RUN mvn dependency:go-offline
-
-COPY src src
-
-RUN mvn package
-
-FROM openjdk:17-jdk-slim
-
+FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
-
-COPY --from=build /app/target/*.jar app.jar
-
-CMD ["java", "-jar", "app.jar"]
+COPY --from=builder /app/dependencies/ .
+COPY --from=builder /app/spring-boot-loader/ .
+COPY --from=builder /app/snapshot-dependencies/ .
+COPY --from=builder /app/application/ .
+ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]
